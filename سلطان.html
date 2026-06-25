@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم السلطان - المنيو الإلكتروني التفاعلي</title>
+    <!-- Google Fonts: Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS for Responsive Layouts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sultan: {
+                            gold: '#D4AF37',
+                            goldHover: '#AA820A',
+                            dark: '#1E1E1F',
+                            darker: '#121213',
+                            cream: '#FFFDF9',
+                            red: '#8B0000',
+                            orange: '#FF8C00'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #FFFDF9;
+            scroll-behavior: smooth;
+        }
+        
+        /* Smooth Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121213;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #AA820A;
+        }
+
+        /* Glassmorphism effects */
+        .glass-header {
+            background: rgba(18, 18, 19, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #D4AF37;
+        }
+
+        /* Float Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-btn {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        /* Skeleton & custom transitions */
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.15);
+        }
+    </style>
+</head>
+<body class="text-sultan-dark bg-sultan-cream overflow-x-hidden">
+
+    <!-- Top Contact Strip -->
+    <div class="bg-sultan-gold text-sultan-darker py-1.5 px-4 text-center text-xs sm:text-sm font-bold flex justify-between items-center z-50 relative">
+        <div class="flex items-center gap-2">
+            <i class="fa-solid fa-phone animate-pulse"></i>
+            <span>طلب دليفري سريع: <a href="tel:0123456789" class="underline hover:text-white">0123456789</a></span>
+        </div>
+        <div class="hidden md:flex items-center gap-4">
+            <span><i class="fa-solid fa-clock ml-1"></i> من 12 ظهراً وحتى 2 صباحاً</span>
+            <span><i class="fa-solid fa-truck-fast ml-1"></i> توصيل ساخن وسريع!</span>
+        </div>
+        <div class="flex items-center gap-2">
+            <a href="#" class="hover:text-white"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" class="hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="hover:text-white"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <nav class="sticky top-0 z-40 glass-header text-white px-4 py-3 shadow-lg">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <!-- Brand Logo & Name -->
+            <a href="#" class="flex items-center gap-3">
+                <!-- SVG Premium Logo -->
+                <div class="w-12 h-12 bg-gradient-to-tr from-sultan-gold to-yellow-600 rounded-full flex items-center justify-center shadow-md border-2 border-white">
+                    <svg viewBox="0 0 100 100" class="w-8 h-8 text-sultan-darker fill-current">
+                        <path d="M50 15 L58 35 L78 35 L62 48 L68 68 L50 55 L32 68 L38 48 L22 35 L42 35 Z M50 5 L53 11 L60 11 L55 15 L57 21 L50 17 L43 21 L45 15 L40 11 L47 11 Z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-black tracking-wide text-sultan-gold font-sans">مَطْعَم السُّلطَان</h1>
+                    <p class="text-[10px] sm:text-xs text-gray-300 font-medium">أصل المذاق الشامي والشرقي العريق</p>
+                </div>
+            </a>
+
+            <!-- Navigation Links (Laptops & Desktops) -->
+            <div class="hidden md:flex items-center gap-6 font-bold text-sm">
+                <a href="#hero" class="hover:text-sultan-gold transition-colors duration-300">الرئيسية</a>
+                <a href="#menu" class="text-sultan-gold border-b-2 border-sultan-gold pb-1">قائمة الطعام</a>
+                <a href="#reviews" class="hover:text-sultan-gold transition-colors duration-300">تقييمات الزبائن</a>
+                <a href="#contact" class="hover:text-sultan-gold transition-colors duration-300">تواصل معنا</a>
+            </div>
+
+            <!-- Interactive Cart Button in Navbar -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleCart()" class="relative bg-gradient-to-r from-sultan-gold to-yellow-500 hover:from-yellow-500 hover:to-sultan-gold text-sultan-darker font-bold py-2.5 px-4 rounded-xl flex items-center gap-2 shadow-md transition-all duration-300 hover:scale-105 active:scale-95">
+                    <i class="fa-solid fa-basket-shopping text-lg"></i>
+                    <span class="hidden sm:inline">سلة الطلبات</span>
+                    <span id="cart-badge" class="absolute -top-2 -left-2 bg-sultan-red text-white text-xs font-black rounded-full w-5 h-5 flex items-center justify-center shadow animate-bounce hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner with Arabic Calligraphy Theme overlay -->
+    <section id="hero" class="relative bg-sultan-darker text-white py-16 sm:py-24 px-4 overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-15 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&q=80&w=1200'); filter: grayscale(100%);"></div>
+        <!-- Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-sultan-darker via-transparent to-black/80"></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="inline-block bg-sultan-gold/20 text-sultan-gold border border-sultan-gold/40 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-4 uppercase tracking-widest animate-pulse">
+                ✨ تجربة ملكية لا تُنسى
+            </span>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight">
+                تذوق الفخامة الملكية في <br class="sm:hidden"> <span class="text-transparent bg-clip-text bg-gradient-to-r from-sultan-gold via-yellow-400 to-amber-500">مطعم السلطان</span>
+            </h1>
+            <p class="text-gray-300 text-sm sm:text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
+                نقدم لكم أفخر الوجبات الشرقية، المشويات الطازجة، والشاورما السحرية المحضرة بخلطة السلطان السرية الفاخرة. اطلب الآن من منزلك واستمتع بالتوصيل الفوري السريع.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#menu" class="w-full sm:w-auto bg-gradient-to-r from-sultan-gold to-yellow-500 text-sultan-darker hover:from-yellow-500 hover:to-sultan-gold font-bold text-base py-4 px-8 rounded-full shadow-lg transition-all duration-300 flex items-center justify-center gap-2 hover:scale-105">
+                    <i class="fa-solid fa-utensils"></i> تصفح منيو الأكلات
+                </a>
+                <a href="tel:0123456789" class="w-full sm:w-auto bg-transparent border-2 border-white hover:bg-white hover:text-sultan-darker font-bold text-base py-4 px-8 rounded-full transition-all duration-300 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-phone"></i> اتصل لحجز طاولتك
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Value Propositions -->
+    <section class="py-10 bg-white border-b border-gray-100">
+        <div class="max-w-5xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+            <div class="p-4 flex flex-col items-center">
+                <div class="w-14 h-14 bg-amber-50 rounded-full flex items-center justify-center mb-3">
+                    <i class="fa-solid fa-fire text-2xl text-sultan-gold"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-1">طهو طازج وساخن</h3>
+                <p class="text-sm text-gray-500">تُحضر الوجبات فور طلبها لضمان وصولها بنكهتها الأصلية الشهية.</p>
+            </div>
+            <div class="p-4 flex flex-col items-center border-y sm:border-y-0 sm:border-x border-gray-100">
+                <div class="w-14 h-14 bg-amber-50 rounded-full flex items-center justify-center mb-3">
+                    <i class="fa-solid fa-truck-fast text-2xl text-sultan-gold"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-1">دليفري صاروخي</h3>
+                <p class="text-sm text-gray-500">طاقم توصيل مجهز بالحقائب الحرارية ليبقى طعامك بدرجة الغليان.</p>
+            </div>
+            <div class="p-4 flex flex-col items-center">
+                <div class="w-14 h-14 bg-amber-50 rounded-full flex items-center justify-center mb-3">
+                    <i class="fa-solid fa-ribbon text-2xl text-sultan-gold"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-1">جودة ولحوم طازجة</h3>
+                <p class="text-sm text-gray-500">نستخدم لحومًا بلدية طازجة 100% وخضراوات منتقاة بعناية تامة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Menu Section -->
+    <section id="menu" class="py-16 px-4 max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-sultan-gold font-bold tracking-widest text-sm uppercase block mb-2">✦ اختر طعامك المفضل ✦</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-sultan-darker">قائمة المأكولات الملكية</h2>
+            <div class="w-24 h-1 bg-sultan-gold mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <!-- Filter Category Tabs -->
+        <div class="flex justify-center flex-wrap gap-2 sm:gap-4 mb-10">
+            <button onclick="filterMenu('all')" id="tab-all" class="category-tab active bg-sultan-darker text-white font-bold py-2 px-5 sm:px-6 rounded-full text-xs sm:text-sm transition-all duration-300 shadow">
+                الكل 🔥
+            </button>
+            <button onclick="filterMenu('chicken')" id="tab-chicken" class="category-tab bg-white text-sultan-darker border border-gray-200 hover:border-sultan-gold font-bold py-2 px-5 sm:px-6 rounded-full text-xs sm:text-sm transition-all duration-300">
+                وجبات الفراخ والشاورما 🍗
+            </button>
+            <button onclick="filterMenu('meat')" id="tab-meat" class="category-tab bg-white text-sultan-darker border border-gray-200 hover:border-sultan-gold font-bold py-2 px-5 sm:px-6 rounded-full text-xs sm:text-sm transition-all duration-300">
+                المشويات واللحوم البلدي 🥩
+            </button>
+        </div>
+
+        <!-- Menu Items Grid Container -->
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Dynamic JavaScript Content insertion with stunning pre-designed items below -->
+            
+            <!-- Item 1: شاورما فراخ عربي (Chicken) -->
+            <div class="menu-item chicken bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 transition-all duration-300 card-hover flex flex-col justify-between">
+                <div class="relative overflow-hidden h-52 sm:h-56">
+                    <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&q=80&w=600" alt="شاورما فراخ عربي" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" onerror="this.src='https://placehold.co/600x400/121213/D4AF37?text=شاورما+فراخ+عربي'">
+                    <span class="absolute top-4 right-4 bg-sultan-gold text-sultan-darker text-xs font-black px-3 py-1.5 rounded-full shadow-lg">الأكثر مبيعاً 🔥</span>
+                </div>
+                <div class="p-5 flex-grow flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-black text-xl text-sultan-darker">شاورما فراخ عربي</h3>
+                            <span class="text-sultan-gold text-lg font-black whitespace-nowrap">110 ج.م</span>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-5 leading-relaxed">
+                            قطع شاورما الفراخ المتبلة اللذيذة المحمصة في خبز التورتيلا مع الثومية الغنية، البطاطس المقرمشة، مخلل الخيار المقرمش وسلطة الكول سلو المنعشة.
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="addToCart('شاورما فراخ عربي', 110, 'chicken')" class="w-full bg-sultan-darker hover:bg-sultan-gold text-white hover:text-sultan-darker font-bold py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 hover:scale-[1.02] shadow">
+                            <i class="fa-solid fa-cart-plus"></i> إضافة للسلة
+                        </button>
+                        <button onclick="orderDirectly('شاورما فراخ عربي', 110)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl transition-colors duration-300 flex items-center justify-center" title="طلب مباشر واتساب">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2: وجبه موكا السلطان (Chicken) -->
+            <div class="menu-item chicken bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 transition-all duration-300 card-hover flex flex-col justify-between">
+                <div class="relative overflow-hidden h-52 sm:h-56">
+                    <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&q=80&w=600" alt="وجبه موكا السلطان" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" onerror="this.src='https://placehold.co/600x400/121213/D4AF37?text=وجبه+موكا+السلطان'">
+                    <span class="absolute top-4 right-4 bg-sultan-red text-white text-xs font-black px-3 py-1.5 rounded-full shadow-lg">توقيع السلطان 👑</span>
+                </div>
+                <div class="p-5 flex-grow flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-black text-xl text-sultan-darker">وجبه موكا السلطان</h3>
+                            <span class="text-sultan-gold text-lg font-black whitespace-nowrap">190 ج.م</span>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-5 leading-relaxed">
+                            الوجبة الملكية السوبر: أرز بسمتي فاخر مبهر، قطع دجاج مشوية بنكهة موكا السلطان المميزة، بطاطس محمرة، سلطات فاخرة، وخبز محمص ساخن مع تشكيلة من الصوصات الخاصة.
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="addToCart('وجبه موكا السلطان', 190, 'chicken')" class="w-full bg-sultan-darker hover:bg-sultan-gold text-white hover:text-sultan-darker font-bold py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 hover:scale-[1.02] shadow">
+                            <i class="fa-solid fa-cart-plus"></i> إضافة للسلة
+                        </button>
+                        <button onclick="orderDirectly('وجبه موكا السلطان', 190)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl transition-colors duration-300 flex items-center justify-center" title="طلب مباشر واتساب">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3: وجبه كرسبي (Chicken) -->
+            <div class="menu-item chicken bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 transition-all duration-300 card-hover flex flex-col justify-between">
+                <div class="relative overflow-hidden h-52 sm:h-56">
+                    <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&q=80&w=600" alt="وجبه كرسبي" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" onerror="this.src='https://placehold.co/600x400/121213/D4AF37?text=وجبه+كرسبي'">
+                    <span class="absolute top-4 right-4 bg-sultan-orange text-white text-xs font-black px-3 py-1.5 rounded-full shadow-lg">قرمشة لا تقاوم ✨</span>
+                </div>
+                <div class="p-5 flex-grow flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-black text-xl text-sultan-darker">وجبه كرسبي</h3>
+                            <span class="text-sultan-gold text-lg font-black whitespace-nowrap">130 ج.م</span>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-5 leading-relaxed">
+                            4 قطع دجاج كرسبي فائقة القرمشة ومتبلة بخلطة البهارات السرية، بطاطس مقرمشة ذهبية، سلطة كول سلو باردة، صوص الكاتشب المميز، وخبز كايزر طازج وساخن.
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="addToCart('وجبه كرسبي', 130, 'chicken')" class="w-full bg-sultan-darker hover:bg-sultan-gold text-white hover:text-sultan-darker font-bold py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 hover:scale-[1.02] shadow">
+                            <i class="fa-solid fa-cart-plus"></i> إضافة للسلة
+                        </button>
+                        <button onclick="orderDirectly('وجبه كرسبي', 130)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl transition-colors duration-300 flex items-center justify-center" title="طلب مباشر واتساب">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 4: وجبه كفته (Meat) -->
+            <div class="menu-item meat bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 transition-all duration-300 card-hover flex flex-col justify-between">
+                <div class="relative overflow-hidden h-52 sm:h-56">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=600" alt="وجبه كفته" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" onerror="this.src='https://placehold.co/600x400/121213/D4AF37?text=وجبه+كفته'">
+                    <span class="absolute top-4 right-4 bg-sultan-darker text-sultan-gold text-xs font-black px-3 py-1.5 rounded-full shadow-lg border border-sultan-gold">بلدي مشوي عالفحم 🪵</span>
+                </div>
+                <div class="p-5 flex-grow flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-black text-xl text-sultan-darker">وجبه كفته بلدي</h3>
+                            <span class="text-sultan-gold text-lg font-black whitespace-nowrap">140 ج.م</span>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-5 leading-relaxed">
+                            3 أسياخ كفتة لحم بلدي مشوية بمهارة على الفحم المشتعل، أرز بسمتي ذهبي، طماطم وفلفل مشوي، سلطة طحينة ممتازة، مخلل، خبز عربي دافئ طازج من الفرن.
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="addToCart('وجبه كفته', 140, 'meat')" class="w-full bg-sultan-darker hover:bg-sultan-gold text-white hover:text-sultan-darker font-bold py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 hover:scale-[1.02] shadow">
+                            <i class="fa-solid fa-cart-plus"></i> إضافة للسلة
+                        </button>
+                        <button onclick="orderDirectly('وجبه كفته', 140)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl transition-colors duration-300 flex items-center justify-center" title="طلب مباشر واتساب">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 5: وجبه طرب ضاني (Meat) -->
+            <div class="menu-item meat bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 transition-all duration-300 card-hover flex flex-col justify-between">
+                <div class="relative overflow-hidden h-52 sm:h-56">
+                    <img src="https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&q=80&w=600" alt="وجبه طرب ضاني" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110" onerror="this.src='https://placehold.co/600x400/121213/D4AF37?text=وجبه+طرب+ضاني'">
+                    <span class="absolute top-4 right-4 bg-sultan-gold text-sultan-darker text-xs font-black px-3 py-1.5 rounded-full shadow-lg">رائحة الشرق الفواحة 🌟</span>
+                </div>
+                <div class="p-5 flex-grow flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-black text-xl text-sultan-darker">وجبه طرب ضاني</h3>
+                            <span class="text-sultan-gold text-lg font-black whitespace-nowrap">160 ج.م</span>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-5 leading-relaxed">
+                            قطع الطرب الضاني الرائعة المحشوة باللحم المفروم والبهارات اللذيذة المشوية على الفحم، تقدم مع الأرز البسمتي الفاخر، صوص الثومية، سلطة خضراء وطحينة.
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="addToCart('وجبه طرب ضاني', 160, 'meat')" class="w-full bg-sultan-darker hover:bg-sultan-gold text-white hover:text-sultan-darker font-bold py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 hover:scale-[1.02] shadow">
+                            <i class="fa-solid fa-cart-plus"></i> إضافة للسلة
+                        </button>
+                        <button onclick="orderDirectly('وجبه طرب ضاني', 160)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl transition-colors duration-300 flex items-center justify-center" title="طلب مباشر واتساب">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Drawer (Right Side Drawer) -->
+    <div id="cart-drawer" class="fixed inset-y-0 left-0 max-w-md w-full bg-white shadow-2xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between border-r border-sultan-gold/30">
+        <!-- Cart Header -->
+        <div class="p-4 bg-sultan-darker text-white flex justify-between items-center border-b border-sultan-gold">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-basket-shopping text-sultan-gold text-xl"></i>
+                <h3 class="font-black text-lg">سلة طلبات السلطان</h3>
+            </div>
+            <button onclick="toggleCart()" class="text-gray-400 hover:text-sultan-gold transition-colors p-1">
+                <i class="fa-solid fa-xmark text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Cart Body (List of added items) -->
+        <div id="cart-items-container" class="flex-grow overflow-y-auto p-4 space-y-4">
+            <!-- Empty Cart Message -->
+            <div id="empty-cart-msg" class="text-center py-20 text-gray-400">
+                <i class="fa-solid fa-bag-shopping text-6xl mb-4 text-gray-200"></i>
+                <p class="font-bold text-lg">سلتك فارغة حالياً</p>
+                <p class="text-sm">تصفح المنيو وأضف وجباتك اللذيذة المفضلة!</p>
+            </div>
+            <!-- Dynamic Cart Items list will appear here -->
+        </div>
+
+        <!-- Cart Footer -->
+        <div id="cart-footer" class="p-4 bg-gray-50 border-t border-gray-200 hidden">
+            <!-- Pricing Summary -->
+            <div class="space-y-2 mb-4">
+                <div class="flex justify-between text-gray-600 text-sm">
+                    <span>قيمة المأكولات:</span>
+                    <span id="subtotal-price">0 ج.م</span>
+                </div>
+                <div class="flex justify-between text-gray-600 text-sm">
+                    <span>خدمة التوصيل السريع:</span>
+                    <span class="text-emerald-600 font-bold">مجاني 🎁</span>
+                </div>
+                <div class="flex justify-between font-black text-lg text-sultan-darker border-t border-gray-200 pt-2">
+                    <span>الحساب الإجمالي:</span>
+                    <span id="total-price" class="text-sultan-gold">0 ج.م</span>
+                </div>
+            </div>
+
+            <!-- Cart Action Buttons -->
+            <div class="space-y-2">
+                <button onclick="submitOrder()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-4 px-4 rounded-xl shadow-lg transition-all duration-300 flex items-center justify-center gap-2 hover:scale-[1.01]">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> إرسال الطلب عبر الواتساب
+                </button>
+                <button onclick="clearCart()" class="w-full bg-gray-200 hover:bg-sultan-red hover:text-white text-gray-600 font-bold py-2.5 px-4 rounded-xl transition-colors duration-300 text-sm">
+                    تفريغ السلة بالكامل <i class="fa-solid fa-trash-can mr-1"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Dark overlay when drawer is open -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/60 z-40 hidden transition-opacity duration-300"></div>
+
+    <!-- Interactive AI Chat Widget -->
+    <div class="fixed bottom-6 right-6 z-40">
+        <!-- Floating Chat Bubble Button -->
+        <button id="chat-toggle" onclick="toggleChat()" class="float-btn w-16 h-16 bg-gradient-to-tr from-sultan-darker to-sultan-dark text-sultan-gold rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300 border-2 border-sultan-gold cursor-pointer relative">
+            <i class="fa-solid fa-comments text-2xl"></i>
+            <span class="absolute -top-1 -right-1 bg-sultan-red text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold">نشط</span>
+        </button>
+
+        <!-- Chat Window (Expands dynamically) -->
+        <div id="chat-window" class="hidden absolute bottom-20 left-auto right-0 w-[320px] sm:w-[380px] bg-white rounded-2xl shadow-2xl border border-sultan-gold/40 flex-col overflow-hidden max-h-[500px] transition-all duration-300">
+            <!-- Chat Header -->
+            <div class="p-4 bg-sultan-darker text-white flex justify-between items-center border-b border-sultan-gold">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-full bg-sultan-gold text-sultan-darker flex items-center justify-center text-xs font-black">س</div>
+                    <div>
+                        <h4 class="font-bold text-sm">مساعد السلطان الآلي 👑</h4>
+                        <span class="text-[10px] text-emerald-400"><i class="fa-solid fa-circle text-[8px] animate-pulse"></i> متصل لمساعدتك الآن</span>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-minus text-lg"></i></button>
+            </div>
+
+            <!-- Chat Content area -->
+            <div id="chat-messages" class="flex-grow p-4 space-y-3 overflow-y-auto h-72 text-sm bg-gray-50">
+                <!-- Welcome Message from bot -->
+                <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-sultan-gold text-sultan-darker flex items-center justify-center font-bold text-xs flex-shrink-0">س</div>
+                    <div class="bg-white p-3 rounded-2xl rounded-tr-none shadow-sm max-w-[85%] border border-gray-100">
+                        <p class="text-gray-800">مرحباً بك يا غالي في مطعم السلطان! تشرفنا جداً بزيارتك. ❤️</p>
+                        <p class="text-gray-800 mt-1">كيف يمكنني مساعدتك في طلب ألذ وجبات اليوم؟</p>
+                    </div>
+                </div>
+                
+                <!-- Typing Indicator (Hidden by default) -->
+                <div id="typing-indicator" class="flex items-start gap-2.5 hidden">
+                    <div class="w-7 h-7 rounded-full bg-sultan-gold text-sultan-darker flex items-center justify-center font-bold text-xs flex-shrink-0">س</div>
+                    <div class="bg-gray-200 p-3 rounded-2xl rounded-tr-none max-w-[80%]">
+                        <span class="flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 bg-gray-600 rounded-full animate-bounce"></span>
+                            <span class="w-1.5 h-1.5 bg-gray-600 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+                            <span class="w-1.5 h-1.5 bg-gray-600 rounded-full animate-bounce" style="animation-delay: 0.4s"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preset / FAQ Interactive Buttons -->
+            <div class="p-3 bg-gray-100 border-t border-gray-200 space-y-1.5">
+                <p class="text-[11px] text-gray-400 font-bold mb-1">الأسئلة الأكثر شيوعاً (اضغط للاستفسار):</p>
+                <div class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
+                    <button onclick="askBot('مواعيد العمل', 'ما هي مواعيد عمل المطعم؟')" class="text-xs bg-white hover:bg-sultan-gold hover:text-sultan-darker text-gray-700 px-2.5 py-1.5 rounded-lg border border-gray-200 transition-colors duration-200 flex-shrink-0 font-medium">⏰ مواعيد العمل؟</button>
+                    <button onclick="askBot('التوصيل', 'هل يتوفر خدمة دليفري وتوصيل؟')" class="text-xs bg-white hover:bg-sultan-gold hover:text-sultan-darker text-gray-700 px-2.5 py-1.5 rounded-lg border border-gray-200 transition-colors duration-200 flex-shrink-0 font-medium">🏍️ خدمة التوصيل؟</button>
+                    <button onclick="askBot('الاكثر طلبا', 'ما هي الوجبة الأكثر مبيعاً لديكم؟')" class="text-xs bg-white hover:bg-sultan-gold hover:text-sultan-darker text-gray-700 px-2.5 py-1.5 rounded-lg border border-gray-200 transition-colors duration-200 flex-shrink-0 font-medium">⭐️ الأكثر طلباً؟</button>
+                    <button onclick="askBot('رقم الهاتف', 'ما هو رقم هاتف مطعم السلطان؟')" class="text-xs bg-white hover:bg-sultan-gold hover:text-sultan-darker text-gray-700 px-2.5 py-1.5 rounded-lg border border-gray-200 transition-colors duration-200 flex-shrink-0 font-medium">📞 رقم الهاتف؟</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Reviews / Testimonials -->
+    <section id="reviews" class="py-16 bg-gradient-to-b from-sultan-cream to-white px-4 border-t border-b border-gray-100">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-sultan-gold font-bold tracking-widest text-sm uppercase block mb-2">✦ ثقة نعتز بها ✦</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-sultan-darker">آراء وتقييمات زبائننا الكرام</h2>
+                <div class="w-24 h-1 bg-sultan-gold mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Reviews Grid (Adaptive & Responsive) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Review Card 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-50 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-sultan-gold mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed italic mb-6">
+                            "طلبنا وجبه موكا السلطان وشاورما الفراخ العربي وكانوا في غاية اللذة والجمال! شاورما متبلة بشكل ممتاز والثومية لا يُعلى عليها. التوصيل كان سريع جداً والأكل سخن."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 text-sultan-darker font-bold flex items-center justify-center">أ م</div>
+                        <div>
+                            <h4 class="font-bold text-sm">أحمد محمود</h4>
+                            <span class="text-xs text-gray-400"><i class="fa-solid fa-circle-check text-emerald-500"></i> زبون دائم</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-50 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-sultan-gold mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed italic mb-6">
+                            "من أفضل المطاعم اللي بتعمل طرب ضاني وكفتة بلدي محترمة! اللحمة جودتها واضحة وطازة وريحة الفحم تفتح النفس. التغليف رائع ويحافظ على السخونة."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 text-sultan-darker font-bold flex items-center justify-center">س خ</div>
+                        <div>
+                            <h4 class="font-bold text-sm">سامح خالد</h4>
+                            <span class="text-xs text-gray-400"><i class="fa-solid fa-circle-check text-emerald-500"></i> زبون دائم</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Card 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-50 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-sultan-gold mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed italic mb-6">
+                            "وجبة الكرسبي مقرمشة بجد وممتازة، والأولاد حبوها جداً. السعر مقابل القيمة ممتاز جداً والشات الآلي ساعدني أختار بسهولة. بالتوفيق يا ملوك المذاق."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 text-sultan-darker font-bold flex items-center justify-center">ن ع</div>
+                        <div>
+                            <h4 class="font-bold text-sm">نهى علي</h4>
+                            <span class="text-xs text-gray-400"><i class="fa-solid fa-circle-check text-emerald-500"></i> زبون دائم</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section with Contact Information -->
+    <footer id="contact" class="bg-sultan-darker text-white pt-16 pb-8 px-4 border-t-4 border-sultan-gold">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+            <!-- Footer Block 1: Brand Info -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-sultan-gold text-sultan-darker rounded-full flex items-center justify-center font-black">س</div>
+                    <h3 class="text-2xl font-black text-sultan-gold">مطعم السلطان</h3>
+                </div>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                    نحن نسعى دائماً لتقديم أفضل تجربة لتناول الطعام الشرقي والشامي بجودة ملكية لا تُضاهى. نعتمد على اللحوم الطازجة ومكسبات الطعم الطبيعية لضمان رضاكم التام.
+                </p>
+                <div class="flex items-center gap-3 pt-2">
+                    <a href="#" class="w-9 h-9 bg-gray-800 hover:bg-sultan-gold hover:text-sultan-darker text-gray-300 rounded-full flex items-center justify-center transition-all duration-300"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-9 h-9 bg-gray-800 hover:bg-sultan-gold hover:text-sultan-darker text-gray-300 rounded-full flex items-center justify-center transition-all duration-300"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-9 h-9 bg-gray-800 hover:bg-sultan-gold hover:text-sultan-darker text-gray-300 rounded-full flex items-center justify-center transition-all duration-300"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#" class="w-9 h-9 bg-gray-800 hover:bg-sultan-gold hover:text-sultan-darker text-gray-300 rounded-full flex items-center justify-center transition-all duration-300"><i class="fa-solid fa-phone"></i></a>
+                </div>
+            </div>
+
+            <!-- Footer Block 2: Quick Links -->
+            <div class="space-y-4">
+                <h4 class="font-bold text-lg text-sultan-gold pb-2 border-b border-gray-800">روابط سريعة</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#hero" class="hover:text-sultan-gold transition-colors duration-200"><i class="fa-solid fa-angle-left ml-1.5 text-xs"></i> الصفحة الرئيسية</a></li>
+                    <li><a href="#menu" class="hover:text-sultan-gold transition-colors duration-200"><i class="fa-solid fa-angle-left ml-1.5 text-xs"></i> منيو الطعام التفاعلي</a></li>
+                    <li><a href="#reviews" class="hover:text-sultan-gold transition-colors duration-200"><i class="fa-solid fa-angle-left ml-1.5 text-xs"></i> آراء وقيمات زبائننا</a></li>
+                    <li><a href="tel:0123456789" class="hover:text-sultan-gold transition-colors duration-200"><i class="fa-solid fa-angle-left ml-1.5 text-xs"></i> اتصل فوراً بالدليفري</a></li>
+                </ul>
+            </div>
+
+            <!-- Footer Block 3: Contact Info -->
+            <div class="space-y-4">
+                <h4 class="font-bold text-lg text-sultan-gold pb-2 border-b border-gray-800">معلومات الاتصال</h4>
+                <div class="space-y-3 text-sm text-gray-400">
+                    <p class="flex items-center gap-3">
+                        <i class="fa-solid fa-location-dot text-sultan-gold text-base"></i>
+                        <span>الفرع الرئيسي: وسط المدينة، شارع الجمهورية (بجوار البنك المركزي)</span>
+                    </p>
+                    <p class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-sultan-gold text-base"></i>
+                        <a href="tel:0123456789" class="hover:text-sultan-gold transition-colors">اتصل بنا: 0123456789</a>
+                    </p>
+                    <p class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope text-sultan-gold text-base"></i>
+                        <a href="mailto:info@alsultan.com" class="hover:text-sultan-gold transition-colors">info@alsultan.com</a>
+                    </p>
+                    <p class="flex items-center gap-3">
+                        <i class="fa-solid fa-truck text-sultan-gold text-base"></i>
+                        <span>أوقات التوصيل: من 12:00 ظهراً وحتى 2:00 صباحاً</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright Info -->
+        <div class="text-center pt-8 border-t border-gray-800 text-xs text-gray-500 space-y-2">
+            <p>© 2026 مطعم السلطان. جميع الحقوق محفوظة لملوك المذاق الشرقي.</p>
+            <p>تم التصميم بكل حب وشغف لتوفير تجربة طعام ملكية مذهلة.</p>
+        </div>
+    </footer>
+
+    <!-- Custom Elegant Toast Notification (Instead of standard ugly alerts) -->
+    <div id="toast" class="fixed bottom-6 left-6 z-50 bg-sultan-darker text-white py-3.5 px-6 rounded-2xl shadow-2xl border-2 border-sultan-gold flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-emerald-500 text-xl"></i>
+        <div>
+            <p id="toast-title" class="font-bold text-sm text-sultan-gold"></p>
+            <p id="toast-msg" class="text-xs text-gray-300"></p>
+        </div>
+    </div>
+
+    <!-- Fully Implemented JS Core Logic -->
+    <script>
+        // Shopping Cart Array State
+        let cart = [];
+        // Restaurant Contact Number for WhatsApp API Orders
+        const WHATSAPP_NUMBER = "201234567890"; // Can be dynamic
+
+        // Dynamic Menu Category Filtering
+        function filterMenu(category) {
+            // Update active state class of tab buttons
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('bg-sultan-darker', 'text-white', 'shadow');
+                tab.classList.add('bg-white', 'text-sultan-darker', 'border', 'border-gray-200');
+            });
+            
+            const activeTab = document.getElementById(`tab-${category}`);
+            if (activeTab) {
+                activeTab.classList.remove('bg-white', 'text-sultan-darker', 'border', 'border-gray-200');
+                activeTab.classList.add('bg-sultan-darker', 'text-white', 'shadow');
+            }
+
+            // Show/Hide Grid elements based on categories
+            const items = document.querySelectorAll('.menu-item');
+            items.forEach(item => {
+                if (category === 'all') {
+                    item.style.display = 'flex';
+                } else {
+                    if (item.classList.contains(category)) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // Add to Cart Controller
+        function addToCart(name, price, category) {
+            // Check if item already exists in the cart array
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: name,
+                    price: price,
+                    quantity: 1,
+                    category: category
+                });
+            }
+            updateCartUI();
+            showToast("تمت الإضافة للسلة! 🛒", `${name} جاهز في سلة الطلبات.`);
+        }
+
+        // Remove single item completely from cart
+        function removeFromCart(name) {
+            cart = cart.filter(item => item.name !== name);
+            updateCartUI();
+            showToast("تم الحذف! 🗑️", "تم إزالة الصنف من سلتك.");
+        }
+
+        // Change Quantity of items in cart
+        function updateQuantity(name, amount) {
+            const item = cart.find(item => item.name === name);
+            if (item) {
+                item.quantity += amount;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.name !== name);
+                }
+                updateCartUI();
+            }
+        }
+
+        // Empty Cart Completely
+        function clearCart() {
+            cart = [];
+            updateCartUI();
+            showToast("تم تفريغ السلة", "يمكنك الآن إضافة وجبات جديدة كما تشاء.");
+        }
+
+        // Toggle Cart Side Drawer View
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            
+            if (drawer.classList.contains('-translate-x-full')) {
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // Stop background scrolling
+            } else {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+                document.body.style.overflow = ''; // Resume scrolling
+            }
+        }
+
+        // Re-calculate pricing and rebuild elements of the Cart UI
+        function updateCartUI() {
+            const cartContainer = document.getElementById('cart-items-container');
+            const cartBadge = document.getElementById('cart-badge');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            const footer = document.getElementById('cart-footer');
+            const subtotalText = document.getElementById('subtotal-price');
+            const totalText = document.getElementById('total-price');
+
+            // Set dynamic cart badge value
+            const totalItemsCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+            if (totalItemsCount > 0) {
+                cartBadge.innerText = totalItemsCount;
+                cartBadge.classList.remove('hidden');
+                emptyMsg.classList.add('hidden');
+                footer.classList.remove('hidden');
+            } else {
+                cartBadge.classList.add('hidden');
+                emptyMsg.classList.remove('hidden');
+                footer.classList.add('hidden');
+            }
+
+            // Clear previous dynamically rendered items
+            // Filter elements keep static empty msg, remove others
+            const items = cartContainer.querySelectorAll('.dynamic-cart-item');
+            items.forEach(el => el.remove());
+
+            let subtotal = 0;
+
+            // Generate HTML for each item added to the cart
+            cart.forEach(item => {
+                const itemCost = item.price * item.quantity;
+                subtotal += itemCost;
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = "dynamic-cart-item bg-amber-50/50 p-3 rounded-xl border border-amber-100 flex items-center justify-between gap-2 transition-all duration-300";
+                itemDiv.innerHTML = `
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-sm text-sultan-darker">${item.name}</h4>
+                        <span class="text-xs text-sultan-gold font-bold">${item.price} ج.م</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <!-- Decrement button -->
+                        <button onclick="updateQuantity('${item.name}', -1)" class="w-7 h-7 bg-white text-sultan-darker font-bold rounded-lg border border-gray-200 hover:bg-gray-100 flex items-center justify-center text-sm transition-all shadow-sm">-</button>
+                        <span class="text-sm font-black w-5 text-center">${item.quantity}</span>
+                        <!-- Increment button -->
+                        <button onclick="updateQuantity('${item.name}', 1)" class="w-7 h-7 bg-white text-sultan-darker font-bold rounded-lg border border-gray-200 hover:bg-gray-100 flex items-center justify-center text-sm transition-all shadow-sm">+</button>
+                        <!-- Delete button -->
+                        <button onclick="removeFromCart('${item.name}')" class="text-gray-400 hover:text-sultan-red p-1 transition-colors mr-1">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `;
+                cartContainer.appendChild(itemDiv);
+            });
+
+            // Update subtotal and total displays
+            subtotalText.innerText = `${subtotal} ج.م`;
+            totalText.innerText = `${subtotal} ج.م`;
+        }
+
+        // WhatsApp direct checkout sequence
+        function submitOrder() {
+            if (cart.length === 0) return;
+
+            let message = "*👑 طلب جديد من مطعم السلطان 👑*\n\n";
+            message += "مرحباً، أود تسجيل طلب المأكولات التالي من المنيو:\n";
+            message += "---------------------------------\n";
+
+            cart.forEach((item, index) => {
+                message += `${index + 1}. *${item.name}* \n`;
+                message += `   الكمية: (${item.quantity}) ✖️ السعر: ${item.price} ج.م\n`;
+                message += `   الإجمالي: *${item.price * item.quantity} ج.م*\n`;
+                message += "---------------------------------\n";
+            });
+
+            const totalSum = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+            message += `\n💰 *الحساب الإجمالي:* ${totalSum} ج.م\n`;
+            message += `🏍️ *التوصيل:* مجاني 🎁\n\n`;
+            message += "يرجى تأكيد استلام الطلب وتجهيز الدليفري سريعاً! وشكراً لكم.";
+
+            // URL Encode of the formatted message text
+            const encodedText = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
+
+            // Open user's WhatsApp directly
+            window.open(waUrl, '_blank');
+        }
+
+        // Quick Single Item Direct order via WhatsApp
+        function orderDirectly(name, price) {
+            let message = "*👑 طلب مباشر من مطعم السلطان 👑*\n\n";
+            message += `أريد طلب الصنف التالي مباشرة:\n`;
+            message += `👉 *${name}*\n`;
+            message += `💰 *السعر:* ${price} ج.م\n`;
+            message += `🏍️ *خدمة التوصيل السريع:* مجاني 🎁\n\n`;
+            message += `الرجاء تجهيز الطلب وإرساله في أقرب وقت! شكراً لكم.`;
+
+            const encodedText = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // Toast feedback system controller
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMsg = document.getElementById('toast-msg');
+
+            toastTitle.innerText = title;
+            toastMsg.innerText = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        // Chat Widget Window Toggle
+        function toggleChat() {
+            const windowEl = document.getElementById('chat-window');
+            if (windowEl.classList.contains('hidden')) {
+                windowEl.classList.remove('hidden');
+                windowEl.classList.add('flex');
+            } else {
+                windowEl.classList.remove('flex');
+                windowEl.classList.add('hidden');
+            }
+        }
+
+        // Interactive Auto-reply Bot FAQ system
+        function askBot(key, userQuestion) {
+            const messagesContainer = document.getElementById('chat-messages');
+            const typingIndicator = document.getElementById('typing-indicator');
+
+            // 1. Append the user question into the chat layout immediately
+            const userMsgDiv = document.createElement('div');
+            userMsgDiv.className = "flex items-start gap-2.5 justify-end";
+            userMsgDiv.innerHTML = `
+                <div class="bg-sultan-darker text-white p-3 rounded-2xl rounded-tl-none shadow-sm max-w-[85%]">
+                    <p class="text-sm">${userQuestion}</p>
+                </div>
+                <div class="w-7 h-7 rounded-full bg-sultan-gold text-sultan-darker flex items-center justify-center font-bold text-xs flex-shrink-0">أنا</div>
+            `;
+            messagesContainer.insertBefore(userMsgDiv, typingIndicator);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            // 2. Show Typing Indicator to simulate active AI response
+            typingIndicator.classList.remove('hidden');
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            // Define automated answers with premium responses
+            let response = "";
+            switch (key) {
+                case 'مواعيد العمل':
+                    response = "⏰ نحن نعمل لخدمتك يومياً طوال أيام الأسبوع من الساعة *12:00 ظهراً* وحتى الساعة *2:00 صباحاً*. يسعدنا اتصالكم أو تشريفكم في أي وقت!";
+                    break;
+                case 'التوصيل':
+                    response = "🏍️ نوفر خدمة الدليفري الفوري والسريع جداً لجميع المناطق المجاورة، ويصلك الطعام مغلفاً في حقائب حرارية ليبقى ساخناً كأنك بالمطعم تماماً. والخبر الرائع أن التوصيل مجاني حالياً! 🎉";
+                    break;
+                case 'الاكثر طلبا':
+                    response = "👑 الوجبات الأكثر مبيعاً وننصحك بشدة بتجربتها الآن هما:\n\n1. *وجبه موكا السلطان* المميزة (190 ج.م)\n2. *شاورما فراخ عربي* بخلطة الثومية (110 ج.م) 😋\n\nاضغط على 'إضافة للسلة' بجوار أي منهما لتجربتها فوراً!";
+                    break;
+                case 'رقم الهاتف':
+                    response = "📞 أهلاً بك! يمكنك الاتصال بخدمة الدليفري وتجهيز الطلبات السريعة على هاتفنا المباشر: *0123456789*. نحن بانتظار اتصالك الكريم!";
+                    break;
+                default:
+                    response = "مرحباً بك! يمكنك الطلب مباشرة عن طريق إضافة العناصر إلى سلة المشتريات ثم إرسالها إلينا عبر الواتساب لتجهيزها فوراً.";
+            }
+
+            // 3. Hide Typing Indicator and Append the Answer HTML after simulated delay
+            setTimeout(() => {
+                typingIndicator.classList.add('hidden');
+                
+                const botMsgDiv = document.createElement('div');
+                botMsgDiv.className = "flex items-start gap-2.5";
+                botMsgDiv.innerHTML = `
+                    <div class="w-7 h-7 rounded-full bg-sultan-gold text-sultan-darker flex items-center justify-center font-bold text-xs flex-shrink-0">س</div>
+                    <div class="bg-white p-3 rounded-2xl rounded-tr-none shadow-sm max-w-[85%] border border-gray-100">
+                        <p class="text-gray-800">${response}</p>
+                    </div>
+                `;
+                messagesContainer.insertBefore(botMsgDiv, typingIndicator);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
